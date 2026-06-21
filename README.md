@@ -1,5 +1,8 @@
 # example_ci_cd — A CI/CD playground for students
 
+[![CI (beginner)](https://github.com/aviyashar/example_ci_cd/actions/workflows/ci-beginner.yml/badge.svg)](https://github.com/aviyashar/example_ci_cd/actions/workflows/ci-beginner.yml)
+[![CI (intermediate)](https://github.com/aviyashar/example_ci_cd/actions/workflows/ci-intermediate.yml/badge.svg)](https://github.com/aviyashar/example_ci_cd/actions/workflows/ci-intermediate.yml)
+
 A tiny Python project paired with two GitHub Actions workflows so students can
 fork the repo, push commits, and watch real pipelines go green or red.
 
