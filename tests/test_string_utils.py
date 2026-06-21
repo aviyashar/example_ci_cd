@@ -1,4 +1,4 @@
-from string_utils import reverse, is_palindrome, word_count
+from string_utils import reverse, is_palindrome, word_count, char_count
 
 
 def test_reverse():
@@ -19,3 +19,11 @@ def test_word_count():
     assert word_count("one") == 1
     assert word_count("") == 0
     assert word_count("  spaced   out   words  ") == 3
+
+
+def test_char_count():
+    assert char_count("hello") == 5
+    assert char_count("") == 0
+    assert char_count("hi there") == 8
+    assert char_count("hi there", include_whitespace=False) == 7
+    assert char_count("  spaced  ", include_whitespace=False) == 6

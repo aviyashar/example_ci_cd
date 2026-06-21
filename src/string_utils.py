@@ -12,3 +12,9 @@ def is_palindrome(text):
 
 def word_count(text):
     return len(text.split())
+
+
+def char_count(text, include_whitespace=True):
+    if include_whitespace:
+        return len(text)
+    return sum(1 for ch in text if not ch.isspace())
