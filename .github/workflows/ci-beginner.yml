@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# CI — Beginner example
+#
+# Goal: show the smallest useful GitHub Actions pipeline.
+# One job, one Python version, three steps: install, lint, test.
+#
+# Things to try as a student:
+#   1. Push a commit that breaks a test and watch this workflow turn red.
+#   2. Push a commit that breaks a flake8 rule (e.g. unused import) — same.
+#   3. Change `python-version` below to 3.10 and re-run.
+# ---------------------------------------------------------------------------
+name: CI (beginner)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint with flake8
+        run: flake8 src tests
+
+      - name: Run tests with pytest
+        run: pytest -v
